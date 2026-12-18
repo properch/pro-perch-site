@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Водойма — Pro_Perch</title>
+<meta name="description" content="Pro_Perch: водойма, ділянки, карта місць і щоденник виїздів по днях.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffab00'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Pro_Perch"><span class="logo-top">PRO_</span><span class="logo-bot">PERCH</span></a>
+  <button class="burger" id="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+  <nav class="nav" id="nav">
+    <a href="index.html#about" data-i18n="nav_about">Про Pro_Perch</a>
+    <a href="index.html#waters" data-i18n="nav_waters">Водойми</a>
+    <a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a>
+    <a href="index.html#news" data-i18n="nav_news">Новини</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ua" class="on">UA</button><button data-lang="en">EN</button>
+    </div>
+    <button class="btn btn-amber" id="authBtn" data-i18n="login">Вхід</button>
+  </nav>
+</header>
+
+<main id="waterPage">
+  <section class="water-hero dark-sec">
+    <a class="back" href="index.html#waters"><i data-lucide="arrow-left"></i><span data-i18n="back">До водойм</span></a>
+    <p class="eyebrow" id="wType"></p>
+    <h1 class="display" id="wName"></h1>
+    <p class="lead" id="wShort"></p>
+    <div class="chips" id="wSections"></div>
+  </section>
+
+  <section class="dark-sec map-sec">
+    <div class="map-box" id="wMap" role="region" aria-label="Map"></div>
+  </section>
+
+  <section class="dark-sec" id="days">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-i18n="d_eyebrow">ЩОДЕННИК ВИЇЗДІВ</p>
+        <h2 class="display" data-i18n="d_title">КОЖЕН ДЕНЬ — ОКРЕМА ІСТОРІЯ</h2>
+      </div>
+      <p class="muted" data-i18n="d_sub">Натисни на день, щоб побачити опис, карту місць, тиск і погоду та фото риби з приманками.</p>
+    </div>
+    <div class="wgrid" id="dgrid"></div>
+  </section>
+
+  <section class="light" id="wGallerySec" hidden>
+    <p class="eyebrow dark" data-i18n="g_eyebrow">ГАЛЕРЕЯ</p>
+    <h2 class="display dark" data-i18n="wg_title">ФОТО З ВОДОЙМИ</h2>
+    <div class="gal" id="wGal"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© <span id="yr"></span> Pro_Perch</span>
+  <span class="muted" data-i18n="foot">Ловіть усвідомлено. Відпускайте велику рибу.</span>
+</footer>
+
+<div class="float-social" id="floatSocial"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/water.js"></script>
+</body>
+</html>

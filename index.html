@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pro_Perch — водойми, улови, окунь</title>
+<meta name="description" content="Pro_Perch: мої улови на водоймах Харківщини, локації, найкращі приманки та поведінка окуня.">
+<meta property="og:title" content="Pro_Perch — водойми, улови, окунь">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffab00'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Pro_Perch"><span class="logo-top">PRO_</span><span class="logo-bot">PERCH</span></a>
+  <button class="burger" id="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+  <nav class="nav" id="nav">
+    <a href="index.html#about" data-i18n="nav_about">Про Pro_Perch</a>
+    <a href="index.html#waters" data-i18n="nav_waters">Водойми</a>
+    <a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a>
+    <a href="index.html#news" data-i18n="nav_news">Новини</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ua" class="on">UA</button><button data-lang="en">EN</button>
+    </div>
+    <button class="btn btn-amber" id="authBtn" data-i18n="login">Вхід</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <p class="eyebrow" data-i18n="hero_eyebrow">• PRO_PERCH • ХАРКІВЩИНА • УКРАЇНА</p>
+  <h1 class="display"><span data-i18n="hero_t1">ВОДОЙМИ, ДЕ ЖИВЕ</span><br><em data-i18n="hero_t2">ОКУНЬ</em></h1>
+  <p class="lead" data-i18n="hero_sub">Щоденник моїх уловів: водойми, локації, приманки дня і те, як веде себе окунь у різні пори року.</p>
+  <div class="hero-btns">
+    <a class="btn btn-amber" href="#waters" data-i18n="hero_b1">ДИВИТИСЬ ВОДОЙМИ</a>
+    <a class="btn btn-ghost" href="#about" data-i18n="hero_b2">ПРО КАНАЛ</a>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll"><span data-i18n="scroll">ГОРТАЙ</span><i class="scroll-line"></i></a>
+</section>
+
+<section class="light" id="about">
+  <div class="split">
+    <figure class="ph" data-aos="fade-right">
+      <div class="ph-inner"><i data-lucide="fish"></i><span>ФОТО / PHOTO</span></div>
+      <figcaption data-i18n="about_cap">Харків, Україна</figcaption>
+    </figure>
+    <div data-aos="fade-left">
+      <p class="eyebrow dark" data-i18n="about_eyebrow">ПРО КАНАЛ</p>
+      <h2 class="display dark" data-i18n="about_title">ОКУНЬ — ЦЕ НЕ ВИПАДОК, А ПОВЕДІНКА</h2>
+      <p data-i18n="about_p1">Тут буде опис мого каналу Pro_Perch: хто я, як давно ловлю окуня, на яких водоймах працюю і чому веду цей щоденник.</p>
+      <p data-i18n="about_p2">Кожна водойма — це окрема історія: ділянки, глибини, пори року, приманки, які працюють саме там. Усе з реальних виїздів.</p>
+      <div class="tags" id="socialTags"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-sec" id="waters">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow" data-i18n="w_eyebrow">02 — ВОДОЙМИ</p>
+      <h2 class="display" data-i18n="w_title">КОЖНА ВОДОЙМА — СВОЯ ІСТОРІЯ</h2>
+    </div>
+    <p class="muted" id="waterSub"></p>
+  </div>
+  <div class="chips" id="filters"></div>
+  <div class="wgrid" id="wgrid"></div>
+</section>
+
+<section class="light" id="news">
+  <p class="eyebrow dark" data-i18n="n_eyebrow">03 — НОВИНИ</p>
+  <h2 class="display dark" data-i18n="n_title">ОСТАННЄ З ВОДОЙМ</h2>
+  <div class="news-list" id="newsList"></div>
+</section>
+
+<section class="dark-sec" id="gallery">
+  <p class="eyebrow" data-i18n="g_eyebrow">04 — ГАЛЕРЕЯ</p>
+  <h2 class="display" data-i18n="g_title">УЛОВИ І МОМЕНТИ</h2>
+  <div class="gal" id="galGrid"></div>
+</section>
+</main>
+
+<footer class="footer">
+  <span>© <span id="yr"></span> Pro_Perch</span>
+  <span class="muted" data-i18n="foot">Ловіть усвідомлено. Відпускайте велику рибу.</span>
+</footer>
+
+<div class="float-social" id="floatSocial"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
